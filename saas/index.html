@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DashFlow - SaaS Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">◆ Dash<span>Flow</span></div>
+
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-link active" data-page="overview">▦ <span>Overview</span></button>
+    <button class="nav-link" data-page="analytics">▥ <span>Analytics</span></button>
+    <button class="nav-link" data-page="users">♙ <span>Users</span></button>
+    <button class="nav-link" data-page="projects">▣ <span>Projects</span></button>
+
+    <p class="nav-label">PREFERENCES</p>
+    <button class="nav-link" data-page="settings">⚙ <span>Settings</span></button>
+
+    <div class="sidebar-bottom">
+      <div class="avatar">JD</div>
+      <div>
+        <strong>Jordan Davis</strong>
+        <small>Administrator</small>
+      </div>
+      <button class="logout" onclick="showToast('You are already logged in')">⋯</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div>
+        <h2 id="pageTitle">Overview</h2>
+        <p class="muted">Welcome back, Jordan!</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="showToast('No new notifications')">♧</button>
+        <div class="top-avatar">JD</div>
+      </div>
+    </header>
+
+    <section id="content" class="page-content"></section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="closeModal">×</button>
+    <h2 id="modalTitle">Create project</h2>
+    <form id="projectForm">
+      <label for="projectName">Project name</label>
+      <input id="projectName" required placeholder="Enter project name">
+
+      <label for="projectOwner">Project owner</label>
+      <input id="projectOwner" required placeholder="Enter owner name">
+
+      <label for="projectProgress">Initial progress</label>
+      <input id="projectProgress" type="number" min="0" max="100" value="0" required>
+
+      <button class="btn primary full" type="submit">Save project</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
